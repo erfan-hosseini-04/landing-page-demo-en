@@ -2,6 +2,15 @@
 
 ![Landing page demo cover](cover-square.png)
 
+## What a client version includes
+
+- Responsive page written around one clear offer and one call to action
+- Lead form connected to Telegram, Google Sheets/Excel, email or CRM
+- Validation, spam resistance, privacy note and basic accessibility checks
+- Deployment help and written handover
+
+Landing page from **100 USDT**; landing + form automation is quoted as one package after written scope. Milestone payment in USDT/USDC. Text-only, asynchronous communication.
+
 > **Demo project — not client work.** LaunchDesk is a fictional brand created to demonstrate a responsive landing page and lead-form flow.
 
 ## What this demo shows
