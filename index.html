@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Responsive English landing page demo with a lead form. Demo project, not client work.">
+  <title>LaunchDesk — Landing Page Demo</title>
+  <style>
+    :root{
+      --ink:#14213d; --muted:#5b6478; --brand:#5b5bd6; --brand-2:#00a887;
+      --paper:#f6f7fb; --card:#fff; --line:#e3e6f0; --danger:#b42318; --ok:#067647;
+      --radius:20px; --shadow:0 24px 60px rgba(15,23,42,.18);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
+    a{color:inherit}
+    .wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+    .hero{color:#fff;background:radial-gradient(circle at 85% 15%,rgba(0,168,135,.45),transparent 34%),linear-gradient(135deg,#0f172a,#28336f 62%,#4c3fa3);padding:26px 0 76px}
+    .nav{display:flex;justify-content:space-between;align-items:center;gap:18px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.02em;font-size:21px}
+    .mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 10px 28px rgba(0,0,0,.25)}
+    .demo-badge{border:1px solid rgba(255,255,255,.42);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:700;background:rgba(255,255,255,.1)}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center;margin-top:64px}
+    .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:850;color:#a7f3d0;margin:0 0 14px}
+    h1{font-size:clamp(38px,6vw,66px);line-height:1.04;letter-spacing:-.045em;margin:0 0 20px}
+    .lead{font-size:clamp(17px,2vw,20px);color:#dbe4ff;margin:0;max-width:620px}
+    .points{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
+    .points li{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.1);border-radius:999px;padding:6px 13px;font-size:14px}
+    .card{background:var(--card);color:var(--ink);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+    .card h2{margin:0 0 6px;font-size:25px;letter-spacing:-.025em}
+    .card .sub{margin:0 0 18px;color:var(--muted)}
+    label{display:block;font-weight:750;margin:15px 0 6px}
+    input,select,textarea{width:100%;border:1px solid var(--line);border-radius:13px;padding:12px 14px;font:inherit;background:#fff;color:var(--ink)}
+    textarea{min-height:92px;resize:vertical}
+    input:focus,select:focus,textarea:focus{outline:3px solid rgba(91,91,214,.2);border-color:var(--brand)}
+    .honeypot{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+    button{width:100%;margin-top:20px;border:0;border-radius:13px;padding:14px 18px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font:inherit;font-weight:850;cursor:pointer;transition:transform .15s ease,filter .15s ease}
+    button:hover{filter:brightness(1.05);transform:translateY(-1px)}
+    button:disabled{cursor:wait;opacity:.72;transform:none}
+    .privacy,.msg{font-size:14px}
+    .privacy{color:var(--muted);margin:12px 0 0}
+    .msg{min-height:24px;margin:10px 0 0;font-weight:650}
+    .msg.ok{color:var(--ok)} .msg.err{color:var(--danger)}
+    section{padding:68px 0}
+    .section-head{max-width:720px;margin-bottom:30px}
+    .section-head h2{font-size:clamp(30px,4vw,44px);line-height:1.12;letter-spacing:-.035em;margin:0 0 12px}
+    .section-head p{color:var(--muted);font-size:18px;margin:0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .feature{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:25px}
+    .icon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:#eef0ff;color:var(--brand);font-weight:900;margin-bottom:17px}
+    .feature h3{margin:0 0 8px;font-size:20px}
+    .feature p{margin:0;color:var(--muted)}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step}
+    .step{border-top:3px solid var(--brand);padding-top:18px}
+    .step::before{counter-increment:step;content:"0" counter(step);font-weight:900;color:var(--brand-2);letter-spacing:.08em}
+    .step h3{margin:8px 0 6px}.step p{margin:0;color:var(--muted)}
+    .cta{background:#101a35;color:#fff;border-radius:28px;padding:38px;display:flex;justify-content:space-between;align-items:center;gap:28px}
+    .cta h2{margin:0 0 8px;font-size:32px;letter-spacing:-.03em}.cta p{margin:0;color:#cbd5f5}
+    .cta a{flex:0 0 auto;background:#fff;color:#14213d;text-decoration:none;font-weight:850;border-radius:999px;padding:13px 20px}
+    footer{padding:34px 0 46px;color:var(--muted);text-align:center}
+    @media(max-width:860px){
+      .hero-grid,.grid,.steps{grid-template-columns:1fr}
+      .hero{padding-bottom:48px}.hero-grid{margin-top:44px}
+      .cta{align-items:flex-start;flex-direction:column}
+    }
+    @media(max-width:520px){
+      .wrap{width:min(100% - 28px,1120px)}
+      .demo-badge{display:none}.card{padding:22px}section{padding:50px 0}.cta{padding:28px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button{transition:none}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <nav class="nav" aria-label="Main">
+        <div class="brand"><span class="mark" aria-hidden="true">L</span> LaunchDesk</div>
+        <div class="demo-badge">Demo project — not client work</div>
+      </nav>
+
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Telegram bots · API automation · Landing pages</p>
+          <h1>Turn repetitive support and lead handling into a simple system.</h1>
+          <p class="lead">A responsive landing page connected to a clear request flow: visitors explain what they need, and the business receives structured leads instead of scattered messages.</p>
+          <ul class="points">
+            <li>Mobile-first layout</li>
+            <li>Clear written scope</li>
+            <li>Text-only, async delivery</li>
+          </ul>
+        </div>
+
+        <form class="card" id="leadForm" novalidate>
+          <h2>Request a project outline</h2>
+          <p class="sub">Demo form only. Nothing is sent unless a public endpoint is configured in the code.</p>
+
+          <label for="name">Name</label>
+          <input id="name" name="name" autocomplete="name" placeholder="Your name" required>
+
+          <label for="contact">Email or Telegram username</label>
+          <input id="contact" name="contact" autocomplete="email" placeholder="you@example.com or @username" required>
+
+          <label for="service">What do you need?</label>
+          <select id="service" name="service">
+            <option>Telegram FAQ/support bot</option>
+            <option>Telegram order bot</option>
+            <option>Lead form + automation</option>
+            <option>Landing page</option>
+            <option>Python/API script</option>
+            <option>Product QA report</option>
+          </select>
+
+          <label for="details">Project details</label>
+          <textarea id="details" name="details" placeholder="What should the system do? What tools do you already use?"></textarea>
+
+          <label class="honeypot" aria-hidden="true">Leave this field empty
+            <input id="website" name="website" tabindex="-1" autocomplete="off">
+          </label>
+
+          <button id="submitButton" type="submit">Prepare my request</button>
+          <p class="msg" id="message" role="status" aria-live="polite"></p>
+          <p class="privacy">Do not enter passwords, API keys, wallet seed phrases, or other secrets in this form.</p>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Built for small teams that need fewer manual steps</h2>
+          <p>The page, form, and follow-up flow are designed as one practical system rather than three disconnected pieces.</p>
+        </div>
+        <div class="grid">
+          <article class="feature">
+            <div class="icon" aria-hidden="true">01</div>
+            <h3>Clear offer</h3>
+            <p>One focused message, visible benefits, and a short form that works well on phones.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true">02</div>
+            <h3>Structured leads</h3>
+            <p>Contact details, service type, and project notes arrive in a consistent format.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true">03</div>
+            <h3>Automation-ready</h3>
+            <p>The form can later connect to Telegram, a spreadsheet, CRM, or a small API workflow.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="process-title">A simple delivery process</h2>
+          <p>Small scope first, then test and improve based on real use.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><h3>Define</h3><p>Agree the audience, offer, fields, and success criteria in writing.</p></article>
+          <article class="step"><h3>Build</h3><p>Create the responsive page and validate the form flow end to end.</p></article>
+          <article class="step"><h3>Connect</h3><p>Send leads to the chosen tool and document how to maintain the setup.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="cta">
+          <div>
+            <h2>Have a small automation idea?</h2>
+            <p>Start with one clear workflow and a testable first version.</p>
+          </div>
+          <a href="#leadForm">Use the demo form</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">LaunchDesk is a fictional brand created for this portfolio demo. Demo project — not client work.</div>
+  </footer>
+
+  <script>
+    /*
+      Optional public form endpoint.
+      Leave empty for demo mode: the form validates locally and sends no data.
+      If you deploy this page, set a public HTTPS endpoint that accepts JSON.
+      Never place API keys, passwords, tokens, or other secrets in browser code.
+      Example: const FORM_ENDPOINT = "https://example.com/api/leads";
+    */
+    const FORM_ENDPOINT = "";
+
+    const form = document.getElementById("leadForm");
+    const message = document.getElementById("message");
+    const button = document.getElementById("submitButton");
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = "msg " + type;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const payload = {
+        name: document.getElementById("name").value.trim(),
+        contact: document.getElementById("contact").value.trim(),
+        service: document.getElementById("service").value,
+        details: document.getElementById("details").value.trim(),
+        website: document.getElementById("website").value.trim()
+      };
+
+      if (payload.website) {
+        showMessage("Request received.", "ok");
+        form.reset();
+        return;
+      }
+      if (payload.name.length < 2) {
+        showMessage("Please enter your name.", "err");
+        return;
+      }
+      const looksLikeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.contact);
+      const looksLikeTelegram = /^@[A-Za-z0-9_]{5,}$/.test(payload.contact);
+      if (!looksLikeEmail && !looksLikeTelegram) {
+        showMessage("Please enter a valid email or Telegram username starting with @.", "err");
+        return;
+      }
+      if (payload.details.length > 2000) {
+        showMessage("Project details must be 2,000 characters or fewer.", "err");
+        return;
+      }
+
+      if (!FORM_ENDPOINT) {
+        showMessage("Demo mode: your request was validated locally and no data was sent.", "ok");
+        form.reset();
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Sending…";
+      try {
+        const response = await fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: payload.name,
+            contact: payload.contact,
+            service: payload.service,
+            details: payload.details
+          })
+        });
+        if (!response.ok) throw new Error("Request failed");
+        showMessage("Thanks — your request was sent.", "ok");
+        form.reset();
+      } catch (error) {
+        showMessage("The request could not be sent. Please try again later.", "err");
+      } finally {
+        button.disabled = false;
+        button.textContent = "Prepare my request";
+      }
+    });
+  </script>
+</body>
+</html>
