@@ -9,16 +9,17 @@
 - Polished, responsive English landing page for mobile, tablet, and desktop
 - Clear offer, benefits, process, and call to action
 - Accessible lead form with labels, focus states, and live status messages
-- Client-side validation for name and email/Telegram contact
+- Field-level validation with focus moved to the first error
+- Submit stays disabled without JavaScript, so details never end up in the URL
 - Honeypot field for basic spam resistance
 - Optional public HTTPS form endpoint placeholder
 - No external fonts, trackers, analytics, or third-party scripts
 
 ## Form behavior
 
-By default, `FORM_ENDPOINT` in `index.html` is empty. In this demo mode, the form validates the request locally and **does not send or store any data**.
+By default, `FORM_ENDPOINT` in `index.html` is empty. In this demo mode, the form validates the request, shows a preview of the data, and **does not send or store any data**.
 
-To connect a real backend during deployment, set `FORM_ENDPOINT` to a public HTTPS endpoint that accepts JSON. The submitted fields are:
+To connect a real backend during deployment, set `FORM_ENDPOINT` to a public HTTPS endpoint that accepts JSON and allows requests from the page's origin (CORS). The submitted fields are:
 
 ```json
 {
@@ -40,6 +41,10 @@ python3 -m http.server 8000
 ```
 
 Then visit `http://localhost:8000`.
+
+## Testing
+
+See the [test report for this page](https://github.com/erfan-hosseini-04/qa-report-demo). Checked in headless Chromium only; not yet on real phones, Safari, Firefox or a screen reader.
 
 ## Possible client adaptation
 
